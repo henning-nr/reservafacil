@@ -14,7 +14,7 @@ def get_current_user(db: Session = Depends(get_db), token: str = Depends(oauth2_
     if not payload or "sub" not in payload:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token inválido")
 
-    user = db.query(Usuario).filter(Usuario.id == int(payload["sub"]) ).first()
+    user = db.query(Usuario).filter(Usuario.id == int(payload["sub"])).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Usuário não encontrado")
     return user
